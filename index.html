@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt"><head>
+<html lang="en"><head>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MIROBOTS Lab — agora é C_A OS</title>
-<meta name="description" content="MIROBOTS Lab: simulador de robô, museu MIROBOTS → C_A OS e kernel hobby em Rust. O MIROBOTS evoluiu para o C_A OS.">
+<title>MIROBOTS Lab — now C_A OS</title>
+<meta name="description" content="MIROBOTS Lab: robot simulator, MIROBOTS → C_A OS museum and a Rust hobby kernel. MIROBOTS evolved into C_A OS.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff}
 a{color:#8fd3ff}.wrap{max-width:1080px;margin:auto;padding:20px}
@@ -27,60 +27,102 @@ button:hover{filter:brightness(1.15)}button.ghost{background:#26315e}button.run{
 pre{background:#050816;padding:16px;border-radius:14px;overflow:auto;color:#a7f3d0}
 #term{background:#000;color:#4ade80;font-family:ui-monospace,monospace;padding:16px;border-radius:14px;min-height:150px;white-space:pre-wrap}
 footer{text-align:center;color:#93a3cf;padding:26px}
-</style></head><body><div class="wrap">
-<div class="banner"><h2>🤖 O MIROBOTS agora é o C_A OS!</h2>
-<p>O sistema operativo cresceu e mudou de nome. O site novo, o download e as novidades estão aqui:</p>
-<a class="btn" href="https://jeronymusanonymus.github.io/caoatrevido_os/">🚀 Ir para o site novo do C_A OS</a>
-<a class="btn alt" href="https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html">📺 Wiki / vídeos</a></div>
+</style><script>/* C_A i18n: manual choice > ?lang= (persisted) > browser language (pt* = PT, else EN).
+   No IP geolocation: static hosting + privacy; browser language is the honest signal. */
+(function(){var L=null;try{L=localStorage.getItem('ca-lang')}catch(e){}
+if(L!=='en'&&L!=='pt'){var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+ if(q==='en'||q==='pt'){L=q;try{localStorage.setItem('ca-lang',q)}catch(e){}}
+ else{var n=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  L=/^pt/i.test(n)?'pt':'en';}}
+document.documentElement.lang=L;window.CA_LANG=L;
+document.documentElement.classList.add('ca-i18n-pending');
+var st=document.createElement('style');
+st.textContent='.ca-i18n-pending body{visibility:hidden}'+
+'.ca-lang-toggle{position:fixed;top:10px;right:10px;z-index:10000;display:flex;gap:2px;'+
+'background:rgba(20,28,48,.85);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px}'+
+'.ca-lang-toggle button{border:0;border-radius:999px;padding:6px 12px;cursor:pointer;'+
+'background:transparent;color:#fff;font-weight:800;font-size:13px}'+
+'.ca-lang-toggle button[aria-pressed="true"]{background:#fff;color:#1d4ed8}';
+document.head.appendChild(st);
+setTimeout(function(){document.documentElement.classList.remove('ca-i18n-pending')},1500);})();
+</script></head><body><div class="wrap">
+<div class="banner"><h2 data-i18n="banner_h">🤖 MIROBOTS is now C_A OS!</h2>
+<p data-i18n="banner_p">The operating system grew up and changed its name. The new site, the download and the news are here:</p>
+<a class="btn" href="https://jeronymusanonymus.github.io/caoatrevido_os/" data-i18n="banner_btn">🚀 Go to the new C_A OS site</a>
+<a class="btn alt" href="https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html" data-i18n="banner_wiki">📺 Wiki / videos</a></div>
 
-<header><h1>🤖 MIROBOTS</h1><p class="sub">Lab de robôs · Museu · Kernel hobby — da Pixel Corporation</p></header>
-<nav><a href="#lab">🧪 Lab</a><a href="#museu">🏛️ Museu</a><a href="#kernel">🦀 Kernel hobby</a><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">C_A OS ↗</a></nav>
+<header><h1>🤖 MIROBOTS</h1><p class="sub" data-i18n="sub">Robot Lab · Museum · Hobby kernel — by Pixel Corporation</p></header>
+<nav><a href="#lab">🧪 Lab</a><a href="#museu" data-i18n="nav_museum">🏛️ Museum</a><a href="#kernel">🦀 Kernel hobby</a><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">C_A OS ↗</a></nav>
 
-<section id="lab"><h2>🧪 MIROBOTS Lab — programa o robô!</h2>
-<p>Carrega nos blocos para montar o programa e depois em <b>▶ Executar</b>. Leva o robô 🤖 até à bandeira 🏁 sem bater nas paredes 🧱. Nível <b id="lvl">1</b> · Pontos ⭐ <b id="pts">0</b></p>
+<section id="lab"><h2 data-i18n="lab_h">🧪 MIROBOTS Lab — program the robot!</h2>
+<p data-i18n-html="lab_p">Tap the blocks to build the program, then press <b>▶ Run</b>. Get the robot 🤖 to the flag 🏁 without hitting the walls 🧱. Level <b id="lvl">1</b> · Points ⭐ <b id="pts">0</b></p>
 <div id="board"></div>
 <div class="blocks">
-<button onclick="add('⬆️')">⬆️ Avançar</button><button onclick="add('↩️')">↩️ Virar esquerda</button>
-<button onclick="add('↪️')">↪️ Virar direita</button><button onclick="add('🔁')">🔁 Repetir anterior ×3</button>
+<button onclick="add('⬆️')" data-i18n="b_fwd">⬆️ Move forward</button><button onclick="add('↩️')" data-i18n="b_left">↩️ Turn left</button>
+<button onclick="add('↪️')" data-i18n="b_right">↪️ Turn right</button><button onclick="add('🔁')" data-i18n="b_repeat">🔁 Repeat previous ×3</button>
 </div>
-<div id="program">O teu programa aparece aqui…</div>
-<div class="blocks"><button class="run" onclick="run()">▶ Executar</button>
-<button class="ghost" onclick="undo()">⌫ Apagar último</button>
-<button class="ghost" onclick="reset()">↺ Reiniciar nível</button>
-<button class="ghost" onclick="next()">⏭️ Nível seguinte</button></div>
+<div id="program">Your program appears here…</div>
+<div class="blocks"><button class="run" onclick="run()" data-i18n="b_run">▶ Run</button>
+<button class="ghost" onclick="undo()" data-i18n="b_undo">⌫ Delete last</button>
+<button class="ghost" onclick="reset()" data-i18n="b_reset">↺ Restart level</button>
+<button class="ghost" onclick="next()" data-i18n="b_next">⏭️ Next level</button></div>
 <p id="msg"></p></section>
 
-<section id="museu"><h2>🏛️ Museu — onde tudo começou</h2>
+<section id="museu"><h2 data-i18n="mus_h">🏛️ Museum — where it all began</h2>
 <div class="tl">
-<div><b>MIROBOTS (o início)</b><br>Desktop em Python e as primeiras experiências de sistema operativo da Pixel Corporation.</div>
-<div><b>Kernel Rust (nov 2025)</b><br>Esqueleto de kernel <code>no_std</code> que escreve no ecrã VGA e arranca em QEMU, mais uma calculadora em Rust e scripts de build/ISO com GRUB. Continua abaixo como hobby.</div>
-<div><b>C_A OS (hoje)</b><br>O MIROBOTS evoluiu para o <a href="https://jeronymusanonymus.github.io/caoatrevido_os/">C_A OS</a>: sistema Linux real (base Debian), ISO com Secure Boot, C_A Launcher para Minecraft, Wiki com vídeos e muito mais.</div>
+<div data-i18n-html="tl1"><b>MIROBOTS (the beginning)</b><br>A Python desktop and Pixel Corporation's first operating-system experiments.</div>
+<div data-i18n-html="tl2"><b>Rust kernel (Nov 2025)</b><br>A <code>no_std</code> kernel skeleton that writes to the VGA screen and boots in QEMU, plus a Rust calculator and GRUB build/ISO scripts. It continues below as a hobby.</div>
+<div data-i18n-html="tl3"><b>C_A OS (today)</b><br>MIROBOTS evolved into <a href="https://jeronymusanonymus.github.io/caoatrevido_os/">C_A OS</a>: a real Linux system (Debian-based), Secure Boot ISO, C_A Launcher for Minecraft, a Wiki with videos and much more.</div>
 </div>
 <div class="grid">
-<div class="card"><h3>💾 Código original</h3><p>O código antigo continua guardado neste repositório, sem apagar a história.</p><a href="https://github.com/MCAI14/MIROBOTS">Ver no GitHub ↗</a></div>
-<div class="card"><h3>🚀 O presente</h3><p>Queres o sistema a sério? É o C_A OS, no site novo.</p><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">jeronymusanonymus.github.io/caoatrevido_os ↗</a></div>
-<div class="card"><h3>🏢 Pixel Corporation</h3><p>Empresa-mãe da C_A Studios. Produtos Pixel e C_A no mesmo ecossistema.</p><a href="https://mcai14.github.io/PixletWEBAPP/pixelcorp.html">Pixelcorp ↗</a></div>
+<div class="card"><h3 data-i18n="c1h">💾 Original code</h3><p data-i18n="c1p">The old code stays saved in this repository — history is not erased.</p><a href="https://github.com/MCAI14/MIROBOTS" data-i18n="c1a">View on GitHub ↗</a></div>
+<div class="card"><h3 data-i18n="c2h">🚀 The present</h3><p data-i18n="c2p">Want the real system? It is C_A OS, on the new site.</p><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">jeronymusanonymus.github.io/caoatrevido_os ↗</a></div>
+<div class="card"><h3>🏢 Pixel Corporation</h3><p data-i18n="c3p">Parent company of C_A Studios. Pixel and C_A products in one ecosystem.</p><a href="https://mcai14.github.io/PixletWEBAPP/pixelcorp.html">Pixelcorp ↗</a></div>
 </div></section>
 
-<section id="kernel"><h2>🦀 Kernel hobby — brincar em QEMU</h2>
-<p>O kernel Rust do MIROBOTS continua como projeto de aprendizagem: sem promessas de sistema a sério, só para perceber como um computador arranca. Experimenta o terminal simulado:</p>
-<div id="term">MIROBOTS kernel (simulação)
-Escreve: ajuda · ola · calc 2+3 · caos
+<section id="kernel"><h2 data-i18n="k_h">🦀 Hobby kernel — playing in QEMU</h2>
+<p data-i18n="k_p">The MIROBOTS Rust kernel continues as a learning project: no promises of a real system, just to understand how a computer boots. Try the simulated terminal:</p>
+<div id="term">MIROBOTS kernel (simulation)
+Type: help · hello · calc 2+3 · caos
 &gt; </div>
-<div class="blocks"><input id="cmd" placeholder="comando…" style="padding:11px;border-radius:12px;border:0;width:min(320px,80%)" onkeydown="if(event.key==='Enter')exec()">
-<button onclick="exec()">Executar</button></div>
-<pre>// kernel/src/main.rs — o espírito do original
+<div class="blocks"><input id="cmd" placeholder="command…" data-i18n-ph="k_ph" style="padding:11px;border-radius:12px;border:0;width:min(320px,80%)" onkeydown="if(event.key==='Enter')exec()">
+<button onclick="exec()" data-i18n="b_run2">Run</button></div>
+<pre>// kernel/src/main.rs — the spirit of the original
 #![no_std]
 #![no_main]
 #[no_mangle]
 pub extern "C" fn _start() -&gt; ! {
-    // escrever "Hello MIROBOTS" no VGA e parar
+    // write "Hello MIROBOTS" to VGA and stop
     loop {}
 }</pre>
-<p>Para correr a sério: clona o repo, compila o kernel e arranca em QEMU (instruções no README). O sistema para usar todos os dias é o <a href="https://jeronymusanonymus.github.io/caoatrevido_os/">C_A OS</a>.</p></section>
+<p data-i18n-html="k_p2">To run it for real: clone the repo, build the kernel and boot it in QEMU (instructions in the README). The system for everyday use is <a href="https://jeronymusanonymus.github.io/caoatrevido_os/">C_A OS</a>.</p></section>
 
-<footer>MIROBOTS Lab · Pixel Corporation · O MIROBOTS agora é o <a href="https://jeronymusanonymus.github.io/caoatrevido_os/">C_A OS</a></footer>
+<footer data-i18n-html="foot">MIROBOTS Lab · Pixel Corporation · MIROBOTS is now <a href="https://jeronymusanonymus.github.io/caoatrevido_os/">C_A OS</a></footer>
 </div>
+<script>
+var MIRO_I18N={"en": {"_title": "MIROBOTS Lab — now C_A OS", "banner_h": "🤖 MIROBOTS is now C_A OS!", "banner_p": "The operating system grew up and changed its name. The new site, the download and the news are here:", "banner_btn": "🚀 Go to the new C_A OS site", "banner_wiki": "📺 Wiki / videos", "sub": "Robot Lab · Museum · Hobby kernel — by Pixel Corporation", "nav_museum": "🏛️ Museum", "lab_h": "🧪 MIROBOTS Lab — program the robot!", "lab_p": "Tap the blocks to build the program, then press <b>▶ Run</b>. Get the robot 🤖 to the flag 🏁 without hitting the walls 🧱. Level <b id=\"lvl\">1</b> · Points ⭐ <b id=\"pts\">0</b>", "b_fwd": "⬆️ Move forward", "b_left": "↩️ Turn left", "b_right": "↪️ Turn right", "b_repeat": "🔁 Repeat previous ×3", "b_run": "▶ Run", "b_undo": "⌫ Delete last", "b_reset": "↺ Restart level", "b_next": "⏭️ Next level", "b_run2": "Run", "mus_h": "🏛️ Museum — where it all began", "tl1": "<b>MIROBOTS (the beginning)</b><br>A Python desktop and Pixel Corporation's first operating-system experiments.", "tl2": "<b>Rust kernel (Nov 2025)</b><br>A <code>no_std</code> kernel skeleton that writes to the VGA screen and boots in QEMU, plus a Rust calculator and GRUB build/ISO scripts. It continues below as a hobby.", "tl3": "<b>C_A OS (today)</b><br>MIROBOTS evolved into <a href=\"https://jeronymusanonymus.github.io/caoatrevido_os/\">C_A OS</a>: a real Linux system (Debian-based), Secure Boot ISO, C_A Launcher for Minecraft, a Wiki with videos and much more.", "c1h": "💾 Original code", "c1p": "The old code stays saved in this repository — history is not erased.", "c1a": "View on GitHub ↗", "c2h": "🚀 The present", "c2p": "Want the real system? It is C_A OS, on the new site.", "c3p": "Parent company of C_A Studios. Pixel and C_A products in one ecosystem.", "k_h": "🦀 Hobby kernel — playing in QEMU", "k_p": "The MIROBOTS Rust kernel continues as a learning project: no promises of a real system, just to understand how a computer boots. Try the simulated terminal:", "k_ph": "command…", "k_p2": "To run it for real: clone the repo, build the kernel and boot it in QEMU (instructions in the README). The system for everyday use is <a href=\"https://jeronymusanonymus.github.io/caoatrevido_os/\">C_A OS</a>.", "foot": "MIROBOTS Lab · Pixel Corporation · MIROBOTS is now <a href=\"https://jeronymusanonymus.github.io/caoatrevido_os/\">C_A OS</a>", "prog_empty": "Your program appears here…", "hit": "💥 It crashed! Adjust the program and try again.", "running": "Running…", "won": "🎉 You did it! +10 points. Press Next level.", "notyet": "Not at the flag yet 🏁 — keep going!", "term_unknown": "Unknown command. Type: help", "term_help": "help · hello · calc 2+3 · caos", "term_hello": "Hello! I am the MIROBOTS hobby kernel 🦀", "term_caos": "MIROBOTS is now C_A OS: jeronymusanonymus.github.io/caoatrevido_os", "term_badcalc": "Invalid calculation", "term_boot": "MIROBOTS kernel (simulation)\nType: help · hello · calc 2+3 · caos\n> "}, "pt": {"_title": "MIROBOTS Lab — agora é C_A OS", "banner_h": "🤖 O MIROBOTS agora é o C_A OS!", "banner_p": "O sistema operativo cresceu e mudou de nome. O site novo, o download e as novidades estão aqui:", "banner_btn": "🚀 Ir para o site novo do C_A OS", "banner_wiki": "📺 Wiki / vídeos", "sub": "Lab de robôs · Museu · Kernel hobby — da Pixel Corporation", "nav_museum": "🏛️ Museu", "lab_h": "🧪 MIROBOTS Lab — programa o robô!", "lab_p": "Carrega nos blocos para montar o programa e depois em <b>▶ Executar</b>. Leva o robô 🤖 até à bandeira 🏁 sem bater nas paredes 🧱. Nível <b id=\"lvl\">1</b> · Pontos ⭐ <b id=\"pts\">0</b>", "b_fwd": "⬆️ Avançar", "b_left": "↩️ Virar esquerda", "b_right": "↪️ Virar direita", "b_repeat": "🔁 Repetir anterior ×3", "b_run": "▶ Executar", "b_undo": "⌫ Apagar último", "b_reset": "↺ Reiniciar nível", "b_next": "⏭️ Nível seguinte", "b_run2": "Executar", "mus_h": "🏛️ Museu — onde tudo começou", "tl1": "<b>MIROBOTS (o início)</b><br>Desktop em Python e as primeiras experiências de sistema operativo da Pixel Corporation.", "tl2": "<b>Kernel Rust (nov 2025)</b><br>Esqueleto de kernel <code>no_std</code> que escreve no ecrã VGA e arranca em QEMU, mais uma calculadora em Rust e scripts de build/ISO com GRUB. Continua abaixo como hobby.", "tl3": "<b>C_A OS (hoje)</b><br>O MIROBOTS evoluiu para o <a href=\"https://jeronymusanonymus.github.io/caoatrevido_os/\">C_A OS</a>: sistema Linux real (base Debian), ISO com Secure Boot, C_A Launcher para Minecraft, Wiki com vídeos e muito mais.", "c1h": "💾 Código original", "c1p": "O código antigo continua guardado neste repositório, sem apagar a história.", "c1a": "Ver no GitHub ↗", "c2h": "🚀 O presente", "c2p": "Queres o sistema a sério? É o C_A OS, no site novo.", "c3p": "Empresa-mãe da C_A Studios. Produtos Pixel e C_A no mesmo ecossistema.", "k_h": "🦀 Kernel hobby — brincar em QEMU", "k_p": "O kernel Rust do MIROBOTS continua como projeto de aprendizagem: sem promessas de sistema a sério, só para perceber como um computador arranca. Experimenta o terminal simulado:", "k_ph": "comando…", "k_p2": "Para correr a sério: clona o repo, compila o kernel e arranca em QEMU (instruções no README). O sistema para usar todos os dias é o <a href=\"https://jeronymusanonymus.github.io/caoatrevido_os/\">C_A OS</a>.", "foot": "MIROBOTS Lab · Pixel Corporation · O MIROBOTS agora é o <a href=\"https://jeronymusanonymus.github.io/caoatrevido_os/\">C_A OS</a>", "prog_empty": "O teu programa aparece aqui…", "hit": "💥 Bateu! Ajusta o programa e tenta outra vez.", "running": "A executar…", "won": "🎉 Conseguiste! +10 pontos. Carrega em Nível seguinte.", "notyet": "Ainda não chegou à bandeira 🏁 — continua!", "term_unknown": "Comando desconhecido. Escreve: ajuda", "term_help": "ajuda · ola · calc 2+3 · caos", "term_hello": "Olá! Eu sou o kernel hobby do MIROBOTS 🦀", "term_caos": "O MIROBOTS agora é o C_A OS: jeronymusanonymus.github.io/caoatrevido_os", "term_badcalc": "Conta inválida", "term_boot": "MIROBOTS kernel (simulação)\nEscreve: ajuda · ola · calc 2+3 · caos\n> "}};
+function caApplyI18n(D){
+ var L=window.CA_LANG||'en',d=D[L]||D.en;
+ document.querySelectorAll('[data-i18n]').forEach(function(el){
+  var v=d[el.getAttribute('data-i18n')];if(v!=null)el.textContent=v;});
+ document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+  var v=d[el.getAttribute('data-i18n-html')];if(v!=null)el.innerHTML=v;});
+ document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+  var v=d[el.getAttribute('data-i18n-ph')];if(v!=null)el.placeholder=v;});
+ if(d._title)document.title=d._title;
+ var tg=document.createElement('div');tg.className='ca-lang-toggle';
+ tg.setAttribute('role','group');tg.setAttribute('aria-label','Language / Idioma');
+ ['pt','en'].forEach(function(l){var b=document.createElement('button');
+  b.textContent=l.toUpperCase();b.setAttribute('aria-pressed',l===L?'true':'false');
+  b.onclick=function(){try{localStorage.setItem('ca-lang',l)}catch(e){}
+   var u=new URL(location.href);u.searchParams.delete('lang');location.href=u.toString();};
+  tg.appendChild(b);});
+ document.body.appendChild(tg);
+ document.documentElement.classList.remove('ca-i18n-pending');
+}
+window.CA_T=function(D,k){var L=window.CA_LANG||'en';return (D[L]&&D[L][k])||D.en[k]||k;};
+function T(k){return window.CA_T(MIRO_I18N,k)}
+</script>
 <script>
 var levels=[{s:[0,7],g:[7,0],w:[]},{s:[0,7],g:[7,0],w:[[3,3],[3,4],[4,3]]},{s:[0,0],g:[7,7],w:[[2,2],[2,3],[2,4],[5,3],[5,4],[5,5]]}];
 var li=0,pts=0,prog=[],pos,dir;
@@ -91,7 +133,7 @@ L.w.forEach(function(w){if(w[0]===x&&w[1]===y){d.className+=' wall';d.textConten
 if(pos&&x===pos[0]&&y===pos[1])d.textContent=['⬆️','➡️','⬇️','⬅️'][dir]+'🤖';
 b.appendChild(d)}
 document.getElementById('lvl').textContent=li+1;document.getElementById('pts').textContent=pts;
-document.getElementById('program').textContent=prog.length?prog.join(' '):'O teu programa aparece aqui…';}
+document.getElementById('program').textContent=prog.length?prog.join(' '):T('prog_empty');}
 function reset(){pos=levels[li].s.slice();dir=1;prog=[];msg('');draw()}
 function msg(t){document.getElementById('msg').textContent=t}
 function add(b){prog.push(b);draw()}
@@ -103,16 +145,16 @@ var t=setInterval(function(){if(i>=steps.length){clearInterval(t);check();return
 var b=steps[i++];if(b==='↩️')dir=(dir+3)%4;else if(b==='↪️')dir=(dir+1)%4;
 else{var d=[[0,-1],[1,0],[0,1],[-1,0]][dir],nx=pos[0]+d[0],ny=pos[1]+d[1];
 var wall=levels[li].w.some(function(w){return w[0]===nx&&w[1]===ny});
-if(nx<0||ny<0||nx>7||ny>7||wall){clearInterval(t);msg('💥 Bateu! Ajusta o programa e tenta outra vez.');draw();return}
+if(nx<0||ny<0||nx>7||ny>7||wall){clearInterval(t);msg(T('hit'));draw();return}
 pos=[nx,ny]}draw()},420)}
-function reset2(){pos=levels[li].s.slice();dir=1;msg('A executar…')}
-function check(){var L=levels[li];if(pos[0]===L.g[0]&&pos[1]===L.g[1]){pts+=10;msg('🎉 Conseguiste! +10 pontos. Carrega em Nível seguinte.')}else msg('Ainda não chegou à bandeira 🏁 — continua!');draw()}
+function reset2(){pos=levels[li].s.slice();dir=1;msg(T('running'))}
+function check(){var L=levels[li];if(pos[0]===L.g[0]&&pos[1]===L.g[1]){pts+=10;msg(T('won'))}else msg(T('notyet'));draw()}
 function exec(){var i=document.getElementById('cmd'),c=i.value.trim(),t=document.getElementById('term');i.value='';
-t.textContent+=c+'\n';var r='Comando desconhecido. Escreve: ajuda';
-if(c==='ajuda')r='ajuda · ola · calc 2+3 · caos';
-else if(c==='ola')r='Olá! Eu sou o kernel hobby do MIROBOTS 🦀';
-else if(c==='caos')r='O MIROBOTS agora é o C_A OS: jeronymusanonymus.github.io/caoatrevido_os';
-else if(c.indexOf('calc ')===0){try{r='= '+Function('return ('+c.slice(5).replace(/[^0-9+\-*/(). ]/g,'')+')')()}catch(e){r='Conta inválida'}}
+t.textContent+=c+'\n';var r=T('term_unknown');
+if(c==='ajuda'||c==='help')r=T('term_help');
+else if(c==='ola'||c==='hello'||c==='hi')r=T('term_hello');
+else if(c==='caos')r=T('term_caos');
+else if(c.indexOf('calc ')===0){try{r='= '+Function('return ('+c.slice(5).replace(/[^0-9+\-*/(). ]/g,'')+')')()}catch(e){r=T('term_badcalc')}}
 t.textContent+=r+'\n> '}
-reset();
+reset();caApplyI18n(MIRO_I18N);document.getElementById('term').textContent=T('term_boot');draw();
 </script></body></html>
