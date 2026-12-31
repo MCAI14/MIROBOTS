@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1020"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MIROBOTS"><link rel="apple-touch-icon" href="favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MIROBOTS Lab — now C_A OS</title>
 <meta name="description" content="MIROBOTS Lab: robot simulator, MIROBOTS → C_A OS museum and a Rust hobby kernel. MIROBOTS evolved into C_A OS.">
 <style>
@@ -157,4 +157,4 @@ else if(c==='caos')r=T('term_caos');
 else if(c.indexOf('calc ')===0){try{r='= '+Function('return ('+c.slice(5).replace(/[^0-9+\-*/(). ]/g,'')+')')()}catch(e){r=T('term_badcalc')}}
 t.textContent+=r+'\n> '}
 reset();caApplyI18n(MIRO_I18N);document.getElementById('term').textContent=T('term_boot');draw();
-</script></body></html>
+</script><script src="pwa.js" defer></script></body></html>

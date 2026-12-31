@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1020">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIROBOTS — offline</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b1020;color:#eef2ff;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}a{color:#8fd3ff;font-weight:700}</style>
+</head><body><main>
+<img src="favicon.svg" alt="" width="96" height="96">
+<h1 id="t">You are offline</h1>
+<p id="p">MIROBOTS Lab needs a connection for this page. Pages you already opened still work offline.</p>
+<p><a href="index.html" id="home">Open MIROBOTS Lab</a> · <a href="" onclick="location.reload();return false" id="retry">Try again</a></p>
+</main><script src="pwa.js" defer></script>
+<script>if((navigator.language||"").toLowerCase().indexOf("pt")===0){document.documentElement.lang="pt";document.title="MIROBOTS — sem ligação";document.getElementById("t").textContent="Estás sem ligação";document.getElementById("p").textContent="Esta página do MIROBOTS Lab precisa de ligação. As páginas que já abriste continuam a funcionar offline.";document.getElementById("home").textContent="Abrir o MIROBOTS Lab";document.getElementById("retry").textContent="Tentar outra vez";}</script>
+</body></html>
